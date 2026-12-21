@@ -1,0 +1,50 @@
+{
+  "name": "muse-multi-windows",
+  "version": "1.0.0",
+  "description": "Aplikasi desktop Windows gratis untuk menjalankan banyak akun muse.ai secara berdampingan dengan sesi terisolasi.",
+  "main": "src/main.js",
+  "author": "Community (MIT License)",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.community.musemultiwindows",
+    "productName": "Muse Multi Windows",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Muse Multi Windows"
+    }
+  }
+}
